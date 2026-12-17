@@ -51,6 +51,32 @@ Clean all build outputs:
 make clean
 ```
 
+## Basic NT GEMM
+
+Targets with compile-time modes use this Make syntax:
+
+```text
+make <target> [DEBUG|PROFILE]
+```
+
+Build and run the basic GEMM in `DEBUG` mode with optional `M N K` arguments:
+
+```bash
+make gemm_nt_nomma DEBUG
+./build/gemm_nt_nomma 128 128 8
+```
+
+`DEBUG` is the default when no macro is specified. It runs the kernel once and compares its output with the CUTLASS host-reference GEMM.
+
+Build and run the `PROFILE` path, which runs 100 timing iterations without the correctness check:
+
+```bash
+make gemm_nt_nomma PROFILE
+./build/gemm_nt_nomma 128 128 8
+```
+
+Switching modes reconfigures and rebuilds the target in the same build directory.
+
 ## Add a CUDA program
 
 Create a `.cu` file in `csrc/` with a `main` function. CMake automatically creates a target named after the file:
